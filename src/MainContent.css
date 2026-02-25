@@ -1,0 +1,305 @@
+/* MainContent.css - Styles for the main content area with songs */
+
+/* Main container for all the content */
+.main-content {
+  /* 
+    flex: 1 means "take up all remaining space"
+    This pushes the sidebar to the left and takes the rest of the width
+  */
+  flex: 1;
+  
+  /* Leave space on the left for the sidebar (250px) */
+  margin-left: 250px;
+  
+  /* Add padding inside the content area */
+  padding: 20px 30px;
+  
+  /* 
+    Background gradient from dark gray to pure black
+    linear-gradient creates a smooth color transition from top to bottom
+  */
+  background: linear-gradient(to bottom, #1a1a1a 0%, #000000 100%);
+  
+  /* Allow scrolling if content is taller than screen */
+  overflow-y: auto;
+  
+  /* 
+    Calculate height: full screen minus the music player height (90px)
+    This prevents content from going under the player
+  */
+  height: calc(100vh - 90px);
+}
+
+/* Header section with greeting */
+.content-header {
+  /* Space below the header */
+  margin-bottom: 30px;
+}
+
+/* The "Good Evening" heading */
+.content-header h2 {
+  /* Large font size */
+  font-size: 32px;
+  
+  /* Make it bold */
+  font-weight: 700;
+  
+  /* Pure white color */
+  color: #ffffff;
+}
+
+/* "Popular Songs" section title */
+.section-title {
+  /* Space below the title */
+  margin-bottom: 20px;
+}
+
+/* The "Popular Songs" heading */
+.section-title h3 {
+  /* Font size */
+  font-size: 24px;
+  
+  /* Make it bold */
+  font-weight: 700;
+  
+  /* White color */
+  color: #ffffff;
+}
+
+/* 
+  The grid that holds all song cards
+  CSS Grid is like a table - it arranges items in rows and columns automatically
+*/
+.songs-grid {
+  /* 
+    Use CSS Grid layout
+    Grid is perfect for creating equal-sized cards in rows and columns
+  */
+  display: grid;
+  
+  /* 
+    Create columns that automatically adjust
+    repeat(auto-fill, ...) means "create as many columns as can fit"
+    minmax(180px, 1fr) means each column is at least 180px, 
+    but can grow to fill available space evenly
+  */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  
+  /* Space between cards (horizontal and vertical) */
+  gap: 20px;
+  
+  /* Space below the grid */
+  padding-bottom: 30px;
+}
+
+/* Individual song card */
+.song-card {
+  /* Dark gray background */
+  background-color: #181818;
+  
+  /* Add padding inside the card */
+  padding: 15px;
+  
+  /* Round the corners */
+  border-radius: 8px;
+  
+  /* 
+    Transition makes hover effects smooth
+    We're animating: background color, transform (scale), and box shadow
+  */
+  transition: all 0.3s ease;
+  
+  /* Pointer cursor when hovering over card */
+  cursor: pointer;
+  
+  /* 
+    This ensures the play button (which is positioned absolutely) 
+    stays inside this card
+  */
+  position: relative;
+}
+
+/* What happens when you hover over a song card */
+.song-card:hover {
+  /* Background becomes slightly lighter */
+  background-color: #282828;
+  
+  /* 
+    transform: translateY(-5px) lifts the card up by 5 pixels
+    This creates a "floating" effect
+  */
+  transform: translateY(-5px);
+  
+  /* 
+    box-shadow creates a shadow under the card
+    0 8px 16px means: no horizontal offset, 8px down, 16px blur
+    rgba(0,0,0,0.3) is black with 30% opacity (semi-transparent)
+  */
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+/* Container for the album cover image */
+.song-image {
+  /* 
+    position: relative allows the play button to be positioned 
+    relative to this container
+  */
+  position: relative;
+  
+  /* Space below the image */
+  margin-bottom: 15px;
+  
+  /* Hide anything that goes outside this container */
+  overflow: hidden;
+  
+  /* Round the corners of the image container */
+  border-radius: 8px;
+}
+
+/* The actual album cover image */
+.song-image img {
+  /* Make image take full width of container */
+  width: 100%;
+  
+  /* 
+    aspect-ratio: 1/1 keeps the image square
+    No matter what size, width and height will always be equal
+  */
+  aspect-ratio: 1/1;
+  
+  /* 
+    object-fit: cover makes sure the image fills the space
+    without stretching or distorting
+  */
+  object-fit: cover;
+  
+  /* Round the corners */
+  border-radius: 8px;
+  
+  /* Show as a block element (removes extra space below) */
+  display: block;
+}
+
+/* The play button that appears over the image */
+.play-button {
+  /* 
+    position: absolute takes it out of normal flow
+    It will be positioned relative to .song-image (the parent)
+  */
+  position: absolute;
+  
+  /* Position it 10px from the bottom of the image */
+  bottom: 10px;
+  
+  /* Position it 10px from the right of the image */
+  right: 10px;
+  
+  /* White background */
+  background-color: #ffffff;
+  
+  /* Make it circular (50% of width/height) */
+  border-radius: 50%;
+  
+  /* Size of the button */
+  width: 48px;
+  height: 48px;
+  
+  /* Center the play icon inside the button */
+  display: flex;
+  justify-content: center;  /* Center horizontally */
+  align-items: center;      /* Center vertically */
+  
+  /* Green color for the play icon */
+  color: #000000;
+  
+  /* Larger icon */
+  font-size: 20px;
+  
+  /* 
+    Start invisible and moved down
+    We'll make it visible on hover
+  */
+  opacity: 0;
+  transform: translateY(10px);
+  
+  /* Smooth animation when appearing */
+  transition: all 0.3s ease;
+  
+  /* Pointer cursor */
+  cursor: pointer;
+  
+  /* Shadow to make it pop out */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Show play button when hovering over the song card */
+.song-card:hover .play-button {
+  /* Make it visible */
+  opacity: 1;
+  
+  /* Move it to original position */
+  transform: translateY(0);
+}
+
+/* Container for song title and artist name */
+.song-info {
+  /* Add some padding around the text */
+  padding: 5px 0;
+}
+
+/* Song title */
+.song-info h4 {
+  /* White color */
+  color: #ffffff;
+  
+  /* Font size */
+  font-size: 16px;
+  
+  /* Make it bold */
+  font-weight: 600;
+  
+  /* Space below the title */
+  margin-bottom: 5px;
+  
+  /* 
+    If title is too long, cut it off and add "..."
+    This prevents long titles from breaking the layout
+  */
+  white-space: nowrap;        /* Don't wrap to next line */
+  overflow: hidden;           /* Hide the overflowing part */
+  text-overflow: ellipsis;    /* Add "..." at the end */
+}
+
+/* Artist name */
+.song-info p {
+  /* Gray color (not as bright as the title) */
+  color: #b3b3b3;
+  
+  /* Font size */
+  font-size: 14px;
+  
+  /* 
+    Cut off long artist names with "..." too
+  */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Customize scrollbar for main content area */
+.main-content::-webkit-scrollbar {
+  width: 12px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: #282828;
+  border-radius: 6px;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+  background: #3e3e3e;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- 
+  index.html - This is the main HTML file
+  It's a simple file that just loads our React application
+-->
+<html lang="en">
+  <head>
+    <!-- Meta tags provide information about the page -->
+    <meta charset="utf-8" />
+    <!-- This makes the site work well on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <!-- The title that appears in the browser tab -->
+    <title>Spotify Clone - Learn React</title>
+    
+    <!-- 
+      This style tag removes default margin from the body
+      It prevents unwanted white space around our app
+    -->
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  
+  <body>
+    <!-- 
+      This div with id="root" is where our ENTIRE React app will be placed
+      Think of it as an empty container that React will fill with our components
+      
+      The "noscript" tag shows a message if JavaScript is disabled
+      (React needs JavaScript to work)
+    -->
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    
+    <!-- This is the container for our React app -->
+    <div id="root"></div>
+    
+    <!-- 
+      This script tag tells the browser to load our main.jsx file
+      The type="module" means we're using modern JavaScript modules
+      Vite will process this and bundle all our React code
+    -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

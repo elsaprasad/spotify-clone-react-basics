@@ -1,0 +1,189 @@
+/* Sidebar.css - This file styles the left sidebar navigation */
+
+/* Main sidebar container */
+.sidebar {
+  /* Width of the sidebar - fixed at 230 pixels */
+  width: 230px;
+  
+  /* Background color - slightly lighter than pure black */
+  background-color: #000000;
+  
+  /* Padding adds space inside the sidebar (15px on top/bottom, 20px on left/right) */
+  padding: 15px 20px;
+  
+  /* 
+    Display flex lets us arrange items vertically
+    flex-direction: column stacks items top to bottom
+  */
+  display: flex;
+  flex-direction: column;
+  
+  /* Add some space between each section */
+  gap: 20px;
+  
+  /* If content is too long, allow scrolling within the sidebar */
+  overflow-y: auto;
+  
+  /* Make the sidebar always stay in place even when scrolling main content */
+  position: fixed;
+  
+  /* Position it at the left edge */
+  left: 0;
+  top: 0;
+  
+  /* Make it take the full height of the screen */
+  height: 100vh;
+  
+  /* But leave space at the bottom for the music player (90px) */
+  padding-bottom: 90px;
+}
+
+/* Spotify logo section at the top */
+.sidebar-logo h1 {
+  /* Font size for the logo text */
+  font-size: 24px;
+  
+  /* Make the logo text white */
+  color: #ffffff;
+  
+  /* Add some space below the logo */
+  margin-bottom: 20px;
+  
+  /* Remove bold styling to make it cleaner */
+  font-weight: 500;
+}
+
+/* Container for menu items (Home, Search, Library) */
+.sidebar-menu {
+  /* Stack menu items vertically with 10px space between each */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Each individual menu item */
+.menu-item {
+  /* Make text and icon sit side by side */
+  display: flex;
+  align-items: center;  /* Vertically center icon and text */
+  
+  /* Space between icon and text */
+  gap: 15px;
+  
+  /* Add padding inside each menu item for clicking area */
+  padding: 10px;
+  
+  /* Round the corners slightly */
+  border-radius: 4px;
+  
+  /* Default text color - slightly gray */
+  color: #b3b3b3;
+  
+  /* Font size for menu text */
+  font-size: 14px;
+  
+  /* Make the text medium weight (not too bold, not too thin) */
+  font-weight: 500;
+  
+  /* Change cursor to pointer (hand) when hovering */
+  cursor: pointer;
+  
+  /* 
+    Transition makes the color change smooth when hovering
+    "all" means animate all properties that change
+    "0.2s" means the animation takes 0.2 seconds
+  */
+  transition: all 0.2s ease;
+}
+
+/* What happens when you hover over a menu item */
+.menu-item:hover {
+  /* Change text color to pure white */
+  color: #ffffff;
+  
+  /* Add a subtle background color */
+  background-color: #282828;
+}
+
+/* Style for the menu icons (emojis) */
+.menu-icon {
+  /* Make icons a bit bigger */
+  font-size: 20px;
+}
+
+/* Container for the playlists section */
+.sidebar-playlists {
+  /* Stack playlists vertically */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  
+  /* Add some space above this section */
+  margin-top: 10px;
+}
+
+/* The divider line that separates sections */
+.sidebar-divider {
+  /* Height of the line */
+  height: 1px;
+  
+  /* Line color - dark gray */
+  background-color: #282828;
+  
+  /* Space above and below the line */
+  margin: 15px 0;
+}
+
+/* Individual playlist items in the list */
+.playlist-item {
+  /* Add padding for clicking area */
+  padding: 8px 10px;
+  
+  /* Gray text color */
+  color: #b3b3b3;
+  
+  /* Font size */
+  font-size: 14px;
+  
+  /* Pointer cursor on hover */
+  cursor: pointer;
+  
+  /* Round corners */
+  border-radius: 4px;
+  
+  /* Smooth transition for hover effect */
+  transition: all 0.2s ease;
+}
+
+/* What happens when hovering over a playlist */
+.playlist-item:hover {
+  /* Text becomes white */
+  color: #ffffff;
+  
+  /* Background becomes slightly visible */
+  background-color: #282828;
+}
+
+/* 
+  Customize the scrollbar (only works in Chrome/Edge/Safari)
+  This makes the scrollbar match Spotify's dark theme
+*/
+.sidebar::-webkit-scrollbar {
+  width: 8px;  /* Width of the scrollbar */
+}
+
+/* The track (background) of the scrollbar */
+.sidebar::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+/* The draggable handle of the scrollbar */
+.sidebar::-webkit-scrollbar-thumb {
+  background: #282828;  /* Dark gray */
+  border-radius: 4px;   /* Rounded edges */
+}
+
+/* Scrollbar handle when hovering */
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #3e3e3e;  /* Slightly lighter gray */
+}

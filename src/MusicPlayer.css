@@ -1,0 +1,437 @@
+/* MusicPlayer.css - Styles for the music player bar at the bottom */
+
+/* Main music player container */
+.music-player {
+  /* 
+    position: fixed keeps the player stuck to the bottom 
+    even when scrolling the page
+  */
+  position: fixed;
+  
+  /* Stick it to the bottom of the screen */
+  bottom: 0;
+  
+  /* Start from the left edge */
+  left: 0;
+  
+  /* Take up full width of screen */
+  width: 100%;
+  
+  /* Height of the player */
+  height: 90px;
+  
+  /* Dark background color */
+  background-color: #181818;
+  
+  /* Thin border on top */
+  border-top: 1px solid #282828;
+  
+  /* 
+    Display flex arranges the three sections side by side
+    (left section, center section, right section)
+  */
+  display: flex;
+  
+  /* Distribute space: left section, center (with space around), right section */
+  justify-content: space-between;
+  
+  /* Vertically center all content */
+  align-items: center;
+  
+  /* Add padding on left and right */
+  padding: 0 20px;
+  
+  /* 
+    z-index: 100 makes sure this player stays on top of other content
+    Higher z-index = closer to the front
+  */
+  z-index: 100;
+}
+
+/* ===== LEFT SECTION - Currently playing song ===== */
+
+/* Container for the left section */
+.player-left {
+  /* Use flex to arrange items horizontally */
+  display: flex;
+  
+  /* Center items vertically */
+  align-items: center;
+  
+  /* Space between items */
+  gap: 15px;
+  
+  /* Take up 30% of the player width */
+  flex: 0.3;
+}
+
+/* Container for the small album cover */
+.current-song-image {
+  /* Size of the small album cover */
+  width: 56px;
+  height: 56px;
+  
+  /* Don't allow it to shrink when space is tight */
+  flex-shrink: 0;
+}
+
+/* The small album cover image */
+.current-song-image img {
+  /* Fill the container */
+  width: 100%;
+  height: 100%;
+  
+  /* Round the corners */
+  border-radius: 4px;
+  
+  /* Make sure image covers the space without distortion */
+  object-fit: cover;
+}
+
+/* Container for song title and artist */
+.current-song-info {
+  /* Take up remaining space */
+  flex: 1;
+  
+  /* 
+    min-width: 0 is a trick that allows text truncation to work
+    inside flex containers
+  */
+  min-width: 0;
+}
+
+/* Song title in the player */
+.current-song-info h4 {
+  /* White color */
+  color: #ffffff;
+  
+  /* Font size */
+  font-size: 14px;
+  
+  /* Make it bold */
+  font-weight: 500;
+  
+  /* Space below */
+  margin-bottom: 4px;
+  
+  /* Cut off long titles with "..." */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Artist name in the player */
+.current-song-info p {
+  /* Gray color */
+  color: #b3b3b3;
+  
+  /* Font size */
+  font-size: 12px;
+  
+  /* Cut off long names */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Like/heart button */
+.like-button {
+  /* Font size for emoji */
+  font-size: 20px;
+  
+  /* Pointer cursor */
+  cursor: pointer;
+  
+  /* Smooth transition for hover effect */
+  transition: transform 0.2s ease;
+}
+
+/* Scale up heart when hovering */
+.like-button:hover {
+  /* Make it 10% bigger */
+  transform: scale(1.1);
+}
+
+/* ===== CENTER SECTION - Playback controls ===== */
+
+/* Container for center section */
+.player-center {
+  /* Use flex and arrange items vertically */
+  display: flex;
+  flex-direction: column;
+  
+  /* Center items horizontally */
+  align-items: center;
+  
+  /* Take up 40% of player width (the biggest section) */
+  flex: 0.4;
+  
+  /* Space between control buttons and progress bar */
+  gap: 10px;
+}
+
+/* Container for the control buttons row */
+.player-controls {
+  /* Arrange buttons horizontally */
+  display: flex;
+  
+  /* Center buttons vertically */
+  align-items: center;
+  
+  /* Space between buttons */
+  gap: 15px;
+}
+
+/* Individual control button */
+.control-button {
+  /* Remove default button styles */
+  background: none;
+  border: none;
+  
+  /* Text color */
+  color: #b3b3b3;
+  
+  /* Font size for emojis */
+  font-size: 16px;
+  
+  /* Pointer cursor */
+  cursor: pointer;
+  
+  /* Add some padding for clicking area */
+  padding: 5px;
+  
+  /* Smooth transition */
+  transition: all 0.2s ease;
+}
+
+/* Control button hover effect */
+.control-button:hover {
+  /* Turn white */
+  color: #ffffff;
+  
+  /* Scale up slightly */
+  transform: scale(1.1);
+}
+
+/* The main play/pause button (center button) */
+.play-button {
+  /* Make it bigger than other buttons */
+  font-size: 24px;
+  
+  /* White background */
+  background-color: #ffffff;
+  
+  /* Make it circular */
+  border-radius: 50%;
+  
+  /* Size of the button */
+  width: 36px;
+  height: 36px;
+  
+  /* Center the icon */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* Black icon color */
+  color: #000000;
+}
+
+/* Play button hover effect */
+.play-button:hover {
+  /* Make it slightly bigger */
+  transform: scale(1.05);
+}
+
+/* Container for the progress bar and time labels */
+.progress-bar-container {
+  /* Arrange items horizontally */
+  display: flex;
+  
+  /* Center items vertically */
+  align-items: center;
+  
+  /* Space between time, bar, time */
+  gap: 10px;
+  
+  /* Take up full width of center section */
+  width: 100%;
+}
+
+/* Time labels (current time and duration) */
+.time {
+  /* Gray color */
+  color: #b3b3b3;
+  
+  /* Small font */
+  font-size: 12px;
+  
+  /* Don't let it shrink */
+  flex-shrink: 0;
+}
+
+/* The progress bar track (background) */
+.progress-bar {
+  /* Take up all remaining space */
+  flex: 1;
+  
+  /* Height of the bar */
+  height: 4px;
+  
+  /* Dark gray background */
+  background-color: #404040;
+  
+  /* Round the ends */
+  border-radius: 2px;
+  
+  /* 
+    position: relative allows the filled part 
+    to be positioned inside this bar
+  */
+  position: relative;
+  
+  /* Pointer cursor (user could click to seek) */
+  cursor: pointer;
+  
+  /* Hide anything that goes outside */
+  overflow: hidden;
+}
+
+/* The filled part of the progress bar (shows progress) */
+.progress-bar-fill {
+  /* White color (Spotify uses green, we'll use white for simplicity) */
+  background-color: #ffffff;
+  
+  /* Full height of the track */
+  height: 100%;
+  
+  /* 
+    Width is set dynamically in the JSX (currently 45%)
+    This represents how much of the song has played
+  */
+  
+  /* Round the ends */
+  border-radius: 2px;
+  
+  /* 
+    Smooth transition when the width changes
+    In a real app, this would update smoothly as the song plays
+  */
+  transition: width 0.1s linear;
+}
+
+/* Hover effect for progress bar */
+.progress-bar:hover .progress-bar-fill {
+  /* Turn green like Spotify when hovering */
+  background-color: #1db954;
+}
+
+/* ===== RIGHT SECTION - Volume controls ===== */
+
+/* Container for right section */
+.player-right {
+  /* Arrange items horizontally */
+  display: flex;
+  
+  /* Center items vertically */
+  align-items: center;
+  
+  /* Space between items */
+  gap: 15px;
+  
+  /* Take up 30% of player width */
+  flex: 0.3;
+  
+  /* Align items to the right */
+  justify-content: flex-end;
+}
+
+/* Volume icon */
+.volume-icon {
+  /* Gray color */
+  color: #b3b3b3;
+  
+  /* Font size for emoji */
+  font-size: 18px;
+  
+  /* Pointer cursor */
+  cursor: pointer;
+  
+  /* Smooth transition */
+  transition: color 0.2s ease;
+}
+
+/* Volume icon hover */
+.volume-icon:hover {
+  /* Turn white */
+  color: #ffffff;
+}
+
+/* Volume bar (similar to progress bar) */
+.volume-bar {
+  /* Width of the volume bar */
+  width: 100px;
+  
+  /* Height */
+  height: 4px;
+  
+  /* Dark gray background */
+  background-color: #404040;
+  
+  /* Round the ends */
+  border-radius: 2px;
+  
+  /* Allow positioning of fill inside */
+  position: relative;
+  
+  /* Pointer cursor */
+  cursor: pointer;
+  
+  /* Hide overflow */
+  overflow: hidden;
+}
+
+/* The filled part showing volume level */
+.volume-bar-fill {
+  /* White color */
+  background-color: #ffffff;
+  
+  /* Full height */
+  height: 100%;
+  
+  /* 
+    Width set dynamically (currently 70%)
+    This represents the current volume level
+  */
+  
+  /* Round the ends */
+  border-radius: 2px;
+}
+
+/* Hover effect for volume bar */
+.volume-bar:hover .volume-bar-fill {
+  /* Turn green like Spotify */
+  background-color: #1db954;
+}
+
+/* 
+  RESPONSIVE DESIGN - Make it work on smaller screens
+  This is a media query - it only applies when screen is 768px or smaller
+*/
+@media (max-width: 768px) {
+  /* Hide the right section on small screens */
+  .player-right {
+    display: none;
+  }
+  
+  /* Make left and center sections split the space evenly */
+  .player-left,
+  .player-center {
+    flex: 0.5;
+  }
+  
+  /* Make progress bar container narrower */
+  .progress-bar-container {
+    width: 90%;
+  }
+}

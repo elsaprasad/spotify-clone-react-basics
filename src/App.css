@@ -1,0 +1,50 @@
+/* App.css - This file styles our main App component */
+
+/* 
+  The * selector means "apply these styles to EVERYTHING"
+  This resets default browser styles so we have a clean slate
+*/
+* {
+  margin: 0;           /* Remove default spacing around elements */
+  padding: 0;          /* Remove default inner spacing */
+  box-sizing: border-box;  /* Makes width calculations easier and more predictable */
+}
+
+/* Styles for the entire app container */
+.app {
+  /* 
+    Display: flex makes this a flexible container
+    It allows us to arrange child elements (Sidebar, MainContent, MusicPlayer) easily
+  */
+  display: flex;
+  
+  /* 
+    flex-direction: column means stack children vertically (top to bottom)
+    Without this, they would be side by side
+  */
+  flex-direction: column;
+  
+  /* Make the app take up the full viewport height (100% of screen) */
+  height: 100vh;
+  
+  /* Background color - Spotify's signature dark color */
+  background-color: #000000;
+  
+  /* Text color for all text inside the app */
+  color: #ffffff;
+  
+  /* Choose a nice, clean font */
+  /* The list gives backup options if the first font isn't available */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  /* Don't allow horizontal scrolling */
+  overflow-x: hidden;
+}
+
+/* 
+  This creates a wrapper that holds the Sidebar and MainContent side by side
+  We need this because the MusicPlayer should be at the bottom, separate from these
+*/
+.app > :not(.music-player) {
+  flex: 1;  /* Take up all available space except what the player needs */
+}
